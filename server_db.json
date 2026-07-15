@@ -1,0 +1,386 @@
+{
+  "users": [
+    {
+      "id": "u_admin",
+      "email": "admin@tastybites.com",
+      "name": "Admin Manager",
+      "role": "admin",
+      "points": 500
+    },
+    {
+      "id": "u_kitchen",
+      "email": "chef@tastybites.com",
+      "name": "Chef Marcus",
+      "role": "kitchen",
+      "points": 0
+    },
+    {
+      "id": "u_cashier",
+      "email": "cashier@tastybites.com",
+      "name": "Cashier Sarah",
+      "role": "cashier",
+      "points": 0
+    },
+    {
+      "id": "u_staff",
+      "email": "staff@tastybites.com",
+      "name": "Waiter Daniel",
+      "role": "staff",
+      "points": 0
+    },
+    {
+      "id": "u_customer",
+      "email": "healerblessing@gmail.com",
+      "name": "Blessing",
+      "role": "customer",
+      "points": 120
+    },
+    {
+      "id": "u_wgy8iskqt",
+      "email": "vickybright@gmail.com",
+      "name": "Vicky",
+      "role": "customer",
+      "points": 50
+    },
+    {
+      "id": "u_i043pcv26",
+      "email": "Bright@gmail.com",
+      "name": "Vicky",
+      "role": "customer",
+      "points": 50
+    }
+  ],
+  "menu": [
+    {
+      "id": "m1",
+      "name": "Smoky BBQ Burger",
+      "description": "Juicy grilled beef, caramelized onions, cheddar, and house sauce.",
+      "price": 12.9,
+      "category": "Burgers",
+      "image": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80",
+      "available": true,
+      "preparationTime": 12,
+      "salesCount": 145
+    },
+    {
+      "id": "m2",
+      "name": "Garden Pizza",
+      "description": "Stone-baked crust layered with tomato, basil, mozzarella, and roasted vegetables.",
+      "price": 13.4,
+      "category": "Pizzas",
+      "image": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80",
+      "available": true,
+      "preparationTime": 15,
+      "salesCount": 112
+    },
+    {
+      "id": "m3",
+      "name": "Spicy Chicken Wrap",
+      "description": "Grilled chicken, lettuce, pickles, and spicy aioli wrapped in warm flatbread.",
+      "price": 10.5,
+      "category": "Wraps & Sandwiches",
+      "image": "https://images.unsplash.com/photo-1626700051175-6518c4793f4f?auto=format&fit=crop&w=600&q=80",
+      "available": true,
+      "preparationTime": 8,
+      "salesCount": 94
+    },
+    {
+      "id": "m4",
+      "name": "Truffle Pasta",
+      "description": "Silky pasta tossed with cream, mushrooms, parmesan, and truffle oil.",
+      "price": 14.2,
+      "category": "Pasta",
+      "image": "https://images.unsplash.com/photo-1546549032-9571cd6b27df?auto=format&fit=crop&w=600&q=80",
+      "available": true,
+      "preparationTime": 14,
+      "salesCount": 88
+    },
+    {
+      "id": "m5",
+      "name": "Loaded Fries",
+      "description": "Crisp fries topped with melted cheese, jalapeños, and smoky salsa.",
+      "price": 8.9,
+      "category": "Sides",
+      "image": "https://images.unsplash.com/photo-1576107232684-1279f390859f?auto=format&fit=crop&w=600&q=80",
+      "available": true,
+      "preparationTime": 5,
+      "salesCount": 210
+    },
+    {
+      "id": "m6",
+      "name": "Fresh Citrus Salad",
+      "description": "Mixed greens, avocado, citrus slices, and a bright herb dressing.",
+      "price": 9.3,
+      "category": "Salads",
+      "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80",
+      "available": true,
+      "preparationTime": 7,
+      "salesCount": 64
+    },
+    {
+      "id": "m7",
+      "name": "Honey Glazed Wings",
+      "description": "Sticky wings finished with honey, garlic, and a touch of chili.",
+      "price": 11.7,
+      "category": "Sides",
+      "image": "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?auto=format&fit=crop&w=600&q=80",
+      "available": true,
+      "preparationTime": 10,
+      "salesCount": 130
+    },
+    {
+      "id": "m8",
+      "name": "Chocolate Lava Cake",
+      "description": "Warm chocolate cake with a molten center and vanilla cream.",
+      "price": 7.5,
+      "category": "Desserts",
+      "image": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80",
+      "available": true,
+      "preparationTime": 8,
+      "salesCount": 180
+    },
+    {
+      "id": "m9",
+      "name": "Mango Passion Smoothie",
+      "description": "Refreshing blend of ripe mango, passionfruit, and Greek yogurt.",
+      "price": 5.5,
+      "category": "Beverages",
+      "image": "https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=600&q=80",
+      "available": true,
+      "preparationTime": 4,
+      "salesCount": 140
+    },
+    {
+      "id": "m10",
+      "name": "Iced Caramel Macchiato",
+      "description": "Rich espresso, cold milk, and sweet caramel syrup over ice.",
+      "price": 4.9,
+      "category": "Beverages",
+      "image": "https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=600&q=80",
+      "available": true,
+      "preparationTime": 3,
+      "salesCount": 195
+    }
+  ],
+  "orders": [
+    {
+      "id": "ord-101",
+      "customerName": "Sarah Williams",
+      "items": [
+        {
+          "id": "oi1",
+          "menuItemId": "m1",
+          "name": "Smoky BBQ Burger",
+          "price": 12.9,
+          "quantity": 1
+        },
+        {
+          "id": "oi2",
+          "menuItemId": "m5",
+          "name": "Loaded Fries",
+          "price": 8.9,
+          "quantity": 1
+        }
+      ],
+      "subtotal": 21.8,
+      "discount": 2.18,
+      "total": 19.62,
+      "status": "Served",
+      "createdAt": "2026-07-15T05:40:02.357Z",
+      "paymentMethod": "card",
+      "paymentStatus": "paid",
+      "tableNumber": "Table 3"
+    },
+    {
+      "id": "ord-102",
+      "customerName": "Alex Mercer",
+      "items": [
+        {
+          "id": "oi3",
+          "menuItemId": "m2",
+          "name": "Garden Pizza",
+          "price": 13.4,
+          "quantity": 2
+        }
+      ],
+      "subtotal": 26.8,
+      "discount": 0,
+      "total": 26.8,
+      "status": "Preparing",
+      "createdAt": "2026-07-15T08:10:02.357Z",
+      "paymentMethod": "mpesa",
+      "paymentStatus": "paid",
+      "tableNumber": "Table 1"
+    }
+  ],
+  "reservations": [
+    {
+      "id": "res-101",
+      "customerName": "Jane Smith",
+      "customerPhone": "+1 (555) 123-4567",
+      "date": "2026-07-15",
+      "time": "19:00",
+      "guests": 4,
+      "tableNumber": "Table 3",
+      "status": "confirmed"
+    }
+  ],
+  "tables": [
+    {
+      "number": "Table 1",
+      "capacity": 2,
+      "status": "available"
+    },
+    {
+      "number": "Table 2",
+      "capacity": 2,
+      "status": "available"
+    },
+    {
+      "number": "Table 3",
+      "capacity": 4,
+      "status": "available"
+    },
+    {
+      "number": "Table 4",
+      "capacity": 4,
+      "status": "available"
+    },
+    {
+      "number": "Table 5",
+      "capacity": 6,
+      "status": "available"
+    },
+    {
+      "number": "Table 6",
+      "capacity": 8,
+      "status": "available"
+    }
+  ],
+  "inventory": [
+    {
+      "id": "i1",
+      "name": "Premium Beef Patties",
+      "stock": 120,
+      "unit": "pcs",
+      "minStock": 25,
+      "supplierName": "Prime Meats Ltd",
+      "supplierContact": "meat@primemeats.com"
+    },
+    {
+      "id": "i2",
+      "name": "Brioche Burger Buns",
+      "stock": 15,
+      "unit": "pcs",
+      "minStock": 30,
+      "supplierName": "Daily Breads Co",
+      "supplierContact": "baker@dailybread.com"
+    },
+    {
+      "id": "i3",
+      "name": "Cheddar Cheese Slices",
+      "stock": 200,
+      "unit": "slices",
+      "minStock": 50,
+      "supplierName": "Dairy Fields",
+      "supplierContact": "sales@dairyfields.com"
+    },
+    {
+      "id": "i4",
+      "name": "Fresh Mozzarella",
+      "stock": 45,
+      "unit": "kg",
+      "minStock": 10,
+      "supplierName": "Dairy Fields",
+      "supplierContact": "sales@dairyfields.com"
+    },
+    {
+      "id": "i5",
+      "name": "Pizza Flour Blend",
+      "stock": 8,
+      "unit": "kg",
+      "minStock": 20,
+      "supplierName": "Grain & Mill",
+      "supplierContact": "grains@grainmill.com"
+    },
+    {
+      "id": "i6",
+      "name": "Fresh Organic Chicken Wings",
+      "stock": 80,
+      "unit": "kg",
+      "minStock": 15,
+      "supplierName": "Poultry Farms Inc",
+      "supplierContact": "wings@poultryfarms.com"
+    },
+    {
+      "id": "i7",
+      "name": "Idaho Russet Potatoes",
+      "stock": 150,
+      "unit": "kg",
+      "minStock": 40,
+      "supplierName": "Farm Fresh Org",
+      "supplierContact": "veg@farmfresh.com"
+    },
+    {
+      "id": "i8",
+      "name": "Alfonso Mango Puree",
+      "stock": 35,
+      "unit": "L",
+      "minStock": 10,
+      "supplierName": "Global Fruit Co",
+      "supplierContact": "import@globalfruit.com"
+    }
+  ],
+  "reviews": [
+    {
+      "id": "r1",
+      "customerName": "John Doe",
+      "rating": 5,
+      "text": "Tasty Bites is my go-to restaurant! The food is always delicious and the delivery is super fast. Highly recommend!",
+      "createdAt": "2026-07-15T08:40:02.355Z",
+      "approved": true
+    },
+    {
+      "id": "r2",
+      "customerName": "Jane Smith",
+      "rating": 4,
+      "text": "I love the variety of dishes at Tasty Bites. The quality is top-notch, and the service is excellent. A must-try for food lovers!",
+      "createdAt": "2026-07-15T08:40:02.356Z",
+      "approved": true
+    },
+    {
+      "id": "r3",
+      "customerName": "Mike Johnson",
+      "rating": 5,
+      "text": "Tasty Bites never disappoints! The flavors are amazing, and the delivery is always on time. I can't get enough of their food!",
+      "createdAt": "2026-07-15T08:40:02.356Z",
+      "approved": true
+    }
+  ],
+  "coupons": [
+    {
+      "id": "c1",
+      "code": "WELCOME10",
+      "discountType": "percentage",
+      "discountValue": 10,
+      "minOrderValue": 20,
+      "active": true
+    },
+    {
+      "id": "c2",
+      "code": "TASTY5",
+      "discountType": "fixed",
+      "discountValue": 5,
+      "minOrderValue": 15,
+      "active": true
+    },
+    {
+      "id": "c3",
+      "code": "FEAST20",
+      "discountType": "percentage",
+      "discountValue": 20,
+      "minOrderValue": 50,
+      "active": true
+    }
+  ]
+}

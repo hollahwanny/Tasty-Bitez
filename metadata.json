@@ -1,0 +1,6 @@
+{
+  "name": "Tasty Bites",
+  "description": "A full-stack restaurant website and management platform featuring online reservations, digital menu QR ordering, real-time tracking, AI meal recommendations, kitchen queuing, cashier billing, and admin analytics dashboards.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

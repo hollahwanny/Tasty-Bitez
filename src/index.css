@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Elegant Dark background palette overrides */
+  --color-stone-900: #0a0a0a;
+  --color-stone-950: #080808;
+  --color-stone-800: #121212;
+  --color-stone-700: #1a1a1a;
+  --color-stone-600: #262626;
+
+  /* Accent orange overrides to match #ff6200 */
+  --color-orange-500: #ff6200;
+  --color-orange-600: #e05600;
+  --color-orange-400: #ff7c24;
+  --color-orange-700: #c24a00;
+
+  /* Custom elegant elements */
+  --color-elegant-dark: #0c0c0c;
+  --color-elegant-card: #0a0a0a;
+  --color-elegant-deep: #080808;
+}
+
+@layer base {
+  body {
+    background-color: #0c0c0c;
+    color: #d1d1d1;
+    font-family: var(--font-sans);
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    color: #ffffff;
+  }
+}
+
+/* Custom premium transitions and gradients */
+.elegant-gradient-border {
+  position: relative;
+  border-radius: 1rem;
+}
+
+.elegant-gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+  padding: 1px;
+  background: linear-gradient(to bottom right, rgba(255, 98, 0, 0.2), rgba(255, 255, 255, 0.02));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}

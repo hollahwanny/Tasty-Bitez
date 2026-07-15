@@ -1,0 +1,322 @@
+import React, { useState, useEffect } from "react";
+import { MenuItem, User } from "../types";
+import { 
+  Search, SlidersHorizontal, Sparkles, Clock, 
+  ShoppingCart, AlertCircle, RefreshCw, Star 
+} from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
+
+interface MenuSectionProps {
+  currentUser: User | null;
+  onAddToCart: (item: MenuItem) => void;
+  orderHistory: any[];
+}
+
+interface AIRecommendation {
+  id: string;
+  name: string;
+  reason: string;
+}
+
+export default function MenuSection({ currentUser, onAddToCart, orderHistory }: MenuSectionProps) {
+  const [menuItems, setMenuItems] = useState<MenuItem[]>([]);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("All");
+  const [categories, setCategories] = useState<string[]>(["All"]);
+  const [isLoading, setIsLoading] = useState(true);
+
+  // AI Recommendation State
+  const [preferences, setPreferences] = useState("");
+  const [aiRecs, setAiRecs] = useState<AIRecommendation[]>([]);
+  const [isAiLoading, setIsAiLoading] = useState(false);
+  const [aiNote, setAiNote] = useState("");
+
+  const fetchMenu = async () => {
+    try {
+      setIsLoading(true);
+      const res = await fetch("/api/menu");
+      const data = await res.json();
+      setMenuItems(data);
+      
+      // Extract unique categories
+      const uniqueCats = ["All", ...new Set(data.map((item: MenuItem) => item.category))] as string[];
+      setCategories(uniqueCats);
+    } catch (e) {
+      console.error("Error fetching menu items", e);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchMenu();
+  }, []);
+
+  const handleGetAiRecommendations = async () => {
+    try {
+      setIsAiLoading(true);
+      setAiRecs([]);
+      setAiNote("");
+      
+      // Collect order item names from history
+      const previousOrders = orderHistory.map(order => 
+        order.items.map((i: any) => i.name)
+      ).flat();
+
+      const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+      const res = await fetch("/api/recommend", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          previousOrders,
+          timeOfDay: timeStr,
+          preferences: preferences || "Chef special recommendations"
+        })
+      });
+
+      const data = await res.json();
+      setAiRecs(data.recommendations || []);
+      if (data.note) {
+        setAiNote(data.note);
+      }
+    } catch (e) {
+      console.error("Error getting AI recommendations", e);
+    } finally {
+      setIsAiLoading(false);
+    }
+  };
+
+  // Filter items based on category and search query
+  const filteredItems = menuItems.filter((item) => {
+    const matchesCategory = selectedCategory === "All" || item.category === selectedCategory;
+    const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                          item.description.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesCategory && matchesSearch;
+  });
+
+  return (
+    <section className="py-24 px-4 sm:px-6 lg:px-8 bg-stone-900 min-h-screen">
+      <div className="max-w-7xl mx-auto">
+        
+        {/* Heading */}
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <h4 className="text-orange-500 font-mono text-sm uppercase tracking-widest mb-2">Our Signature Menu</h4>
+          <h2 className="text-3xl sm:text-4xl font-sans font-extrabold tracking-tight text-white mb-4">
+            Fresh Dishes Prepared Daily
+          </h2>
+          <p className="text-gray-400">
+            Browse our carefully curated selection of signature classics and crowd favorites cooked with premium fresh ingredients.
+          </p>
+        </div>
+
+        {/* AI Smart Recommendation Concierge Widget */}
+        <div className="mb-14 p-6 sm:p-8 rounded-2xl bg-gradient-to-br from-stone-950 via-stone-900 to-orange-950/20 border border-orange-500/20 shadow-2xl relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-orange-600/5 rounded-full filter blur-[60px]" />
+          
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative z-10">
+            <div className="max-w-xl">
+              <div className="flex items-center gap-2 text-orange-400 font-mono text-sm uppercase tracking-wider mb-2 font-bold">
+                <Sparkles className="w-5 h-5 text-orange-500 animate-pulse" />
+                <span>AI Meal Sommelier Recommendations</span>
+              </div>
+              <h3 className="text-xl sm:text-2xl font-bold text-white mb-2">
+                What are you in the mood for today?
+              </h3>
+              <p className="text-gray-400 text-sm">
+                Get dynamic recommendations generated by our Gemini AI models based on your preferred dietary choices, mood, local time, and orders.
+              </p>
+            </div>
+
+            <div className="w-full md:w-auto flex flex-col sm:flex-row items-center gap-3">
+              <input
+                type="text"
+                placeholder="e.g., low-carb, extra spicy, chocolate lovers, light breakfast..."
+                value={preferences}
+                onChange={(e) => setPreferences(e.target.value)}
+                className="w-full sm:w-80 px-4 py-3 bg-stone-900 text-white rounded-xl border border-white/10 text-sm focus:outline-none focus:border-orange-500 transition-colors"
+              />
+              <button
+                onClick={handleGetAiRecommendations}
+                disabled={isAiLoading}
+                className="w-full sm:w-auto px-6 py-3 bg-gradient-to-r from-orange-600 to-amber-600 hover:from-orange-500 hover:to-amber-500 disabled:from-stone-800 disabled:to-stone-800 disabled:text-gray-500 font-bold text-sm text-white rounded-xl flex items-center justify-center gap-2 cursor-pointer transition-all duration-200"
+              >
+                {isAiLoading ? (
+                  <>
+                    <RefreshCw className="w-4 h-4 animate-spin" />
+                    <span>Analyzing...</span>
+                  </>
+                ) : (
+                  <>
+                    <Sparkles className="w-4 h-4" />
+                    <span>Recommend Meals</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+
+          {/* AI Recommended Outputs */}
+          <AnimatePresence>
+            {aiRecs.length > 0 && (
+              <motion.div
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -15 }}
+                className="mt-8 pt-8 border-t border-white/5"
+              >
+                <h4 className="text-sm font-semibold text-gray-300 font-mono tracking-wider uppercase mb-4 flex items-center gap-1.5">
+                  <Star className="w-4 h-4 text-orange-500 fill-orange-500" />
+                  Recommended For You
+                </h4>
+                
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  {aiRecs.map((rec) => {
+                    const menuItem = menuItems.find(m => m.id === rec.id || m.name.toLowerCase() === rec.name.toLowerCase());
+                    return (
+                      <div key={rec.id} className="p-4 rounded-xl bg-orange-500/[0.02] border border-orange-500/10 flex flex-col justify-between">
+                        <div>
+                          <div className="flex justify-between items-start gap-2 mb-2">
+                            <span className="font-bold text-white text-base">{rec.name}</span>
+                            {menuItem && (
+                              <span className="text-orange-500 font-bold text-sm">${menuItem.price.toFixed(2)}</span>
+                            )}
+                          </div>
+                          <p className="text-xs text-gray-400 leading-relaxed italic">"{rec.reason}"</p>
+                        </div>
+                        {menuItem && (
+                          <button
+                            onClick={() => onAddToCart(menuItem)}
+                            className="mt-4 w-full py-2 bg-orange-600/10 hover:bg-orange-600 text-orange-400 hover:text-white border border-orange-500/20 text-xs font-bold rounded-lg flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                          >
+                            <ShoppingCart className="w-3.5 h-3.5" />
+                            <span>Add recommended</span>
+                          </button>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+
+                {aiNote && (
+                  <p className="mt-4 text-[10px] text-gray-500 text-center font-mono">{aiNote}</p>
+                )}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+
+        {/* Filter Toolbar */}
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8 bg-stone-950 p-4 rounded-2xl border border-white/5">
+          {/* Search */}
+          <div className="relative w-full sm:w-80">
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-500 w-4.5 h-4.5" />
+            <input
+              type="text"
+              placeholder="Search dishes, ingredients..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full pl-10 pr-4 py-2.5 bg-stone-900 text-white placeholder-gray-500 rounded-xl border border-white/10 text-sm focus:outline-none focus:border-orange-500"
+            />
+          </div>
+
+          {/* Categories Slider */}
+          <div className="flex items-center gap-2 overflow-x-auto max-w-full pb-1 sm:pb-0 scrollbar-none">
+            <SlidersHorizontal className="text-gray-500 w-4.5 h-4.5 hidden sm:block shrink-0" />
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setSelectedCategory(cat)}
+                className={`px-4 py-2 rounded-xl text-xs font-semibold tracking-wide whitespace-nowrap cursor-pointer transition-all ${
+                  selectedCategory === cat
+                    ? "bg-orange-600 text-white font-bold"
+                    : "bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white"
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Loading / Empty State */}
+        {isLoading ? (
+          <div className="flex flex-col items-center justify-center py-20">
+            <RefreshCw className="w-10 h-10 text-orange-500 animate-spin mb-4" />
+            <p className="text-gray-400 font-mono">Loading gourmet menu...</p>
+          </div>
+        ) : filteredItems.length === 0 ? (
+          <div className="text-center py-20 bg-stone-950 rounded-2xl border border-dashed border-white/10">
+            <AlertCircle className="w-12 h-12 text-gray-600 mx-auto mb-4" />
+            <h3 className="text-lg font-bold text-white mb-1">No dishes match your filter</h3>
+            <p className="text-gray-500 text-sm max-w-sm mx-auto">Try checking other categories or resetting your search input.</p>
+          </div>
+        ) : (
+          /* Menu Grid */
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredItems.map((item) => (
+              <div 
+                key={item.id} 
+                className="group rounded-2xl bg-stone-950 border border-white/5 hover:border-orange-500/20 overflow-hidden shadow-xl transition-all duration-300 flex flex-col"
+              >
+                {/* Image Section */}
+                <div className="relative h-56 overflow-hidden">
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    referrerPolicy="no-referrer"
+                  />
+                  <div className="absolute top-3 left-3 px-3 py-1 bg-stone-950/80 backdrop-blur-md text-orange-500 font-semibold font-mono text-[11px] rounded-full border border-orange-500/10 uppercase">
+                    {item.category}
+                  </div>
+                  <div className="absolute bottom-3 right-3 px-3 py-1 bg-stone-950/80 backdrop-blur-md text-white font-semibold font-mono text-[11px] rounded-full border border-white/10 flex items-center gap-1">
+                    <Clock className="w-3.5 h-3.5 text-orange-500" />
+                    <span>{item.preparationTime} min</span>
+                  </div>
+                </div>
+
+                {/* Content Section */}
+                <div className="p-6 flex-1 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-start justify-between gap-4 mb-2">
+                      <h3 className="text-lg font-bold text-white group-hover:text-orange-400 transition-colors">
+                        {item.name}
+                      </h3>
+                      <span className="text-orange-500 font-extrabold text-lg shrink-0">
+                        ${item.price.toFixed(2)}
+                      </span>
+                    </div>
+                    <p className="text-gray-400 text-sm leading-relaxed mb-6 font-sans">
+                      {item.description}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center justify-between pt-4 border-t border-white/5">
+                    <span className="text-[10px] text-gray-500 font-mono">
+                      Prep: {item.preparationTime} mins • {item.salesCount || 0} sold
+                    </span>
+                    <button
+                      onClick={() => onAddToCart(item)}
+                      disabled={!item.available}
+                      className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer transition-all duration-200 ${
+                        item.available
+                          ? "bg-orange-600 hover:bg-orange-500 text-white shadow-lg shadow-orange-500/15"
+                          : "bg-stone-800 text-gray-500 cursor-not-allowed"
+                      }`}
+                    >
+                      <ShoppingCart className="w-3.5 h-3.5" />
+                      <span>{item.available ? "Add to Cart" : "Sold Out"}</span>
+                    </button>
+                  </div>
+                </div>
+
+              </div>
+            ))}
+          </div>
+        )}
+
+      </div>
+    </section>
+  );
+}
